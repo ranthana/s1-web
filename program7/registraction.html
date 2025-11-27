@@ -71,7 +71,6 @@
 document.getElementById("regForm").onsubmit = function(e) {
   e.preventDefault();
 
-  // Get all values
   let name = document.getElementById("name").value.trim();
   let email = document.getElementById("email").value.trim();
   let pass = document.getElementById("pass").value;
@@ -79,7 +78,7 @@ document.getElementById("regForm").onsubmit = function(e) {
   let gender = document.getElementById("gender").value;
   let mobile = document.getElementById("mobile").value.trim();
 
-  // Clear old errors
+
   document.querySelectorAll(".error").forEach(e => e.textContent = "");
 
   let valid = true;
@@ -93,7 +92,7 @@ document.getElementById("regForm").onsubmit = function(e) {
 
   if (valid) {
     alert("Registration Successful!");
-    document.getElementById("regForm").reset(); // clear the form
+    document.getElementById("regForm").reset(); 
   }
 };
 </script>
