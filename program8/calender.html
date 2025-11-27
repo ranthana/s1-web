@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Calendar Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #eef;
+      padding: 20px;
+    }
+    input, button {
+      padding: 8px;
+      font-size: 16px;
+      margin: 5px;
+    }
+    .month {
+      display: inline-block;
+      background: #fff;
+      margin: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px gray;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 5px;
+      text-align: center;
+      width: 14%;
+    }
+    th {
+      background: #2c3e50;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Simple Calendar Generator</h1>
+  <input type="number" id="year" placeholder="Enter year (e.g. 2025)">
+  <button onclick="makeCalendar()">Generate</button>
+
+  <div id="calendar"></div>
+
+  <script>
+    function makeCalendar() {
+      const year = document.getElementById('year').value;
+      if (!year) return alert('Please enter a year!');
+      
+      const cal = document.getElementById('calendar');
+      cal.innerHTML = ''; 
+      
+      const months = [
+        'January','February','March','April','May','June',
+        'July','August','September','October','November','December'
+      ];
+      const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+      for (let m = 0; m < 12; m++) {
+        const first = new Date(year, m, 1);
+        const last = new Date(year, m + 1, 0).getDate();
+
+        let html = `<div class='month'><h2>${months[m]} ${year}</h2><table><tr>`;
+        days.forEach(d => html += `<th>${d}</th>`);
+        html += '</tr><tr>';
+
+        for (let i = 0; i < first.getDay(); i++) html += '<td></td>';
+        for (let d = 1; d <= last; d++) {
+          if ((first.getDay() + d - 1) % 7 === 0 && d !== 1) html += '</tr><tr>';
+          html += `<td>${d}</td>`;
+        }
+
+        html += '</tr></table></div>';
+        cal.innerHTML += html;
+      }
+    }
+  </script>
+
+</body>
+</html>
+

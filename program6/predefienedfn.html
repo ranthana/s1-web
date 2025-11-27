@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>String and Math Functions</title>
+  <style>
+    body { font-family: Arial; margin: 30px; background: #f2f2f2; }
+    h2 { color: #2c3e50; }
+    pre { background: #eef; padding: 10px; border-radius: 5px; }
+    button { margin: 5px; padding: 8px 15px; }
+  </style>
+</head>
+<body>
+
+  <h1>String and Math Functions</h1>
+
+  <h2>String Functions</h2>
+  <pre id="strOut"></pre>
+  <button onclick="showString()">Show String Functions</button>
+
+  <h2>Math Functions</h2>
+  <pre id="mathOut"></pre>
+  <button onclick="showMath()">Show Math Functions</button>
+
+  <script>
+    function showString() {
+      let text = "Hello World";
+      let out = "";
+      out += "Original: " + text + "\n";
+      out += "Length: " + text.length + "\n";
+      out += "Uppercase: " + text.toUpperCase() + "\n";
+      out += "Lowercase: " + text.toLowerCase() + "\n";
+      out += "Index of 'World': " + text.indexOf("World") + "\n";
+      out += "Slice(0,5): " + text.slice(0,5);
+      document.getElementById("strOut").textContent = out;
+    }
+
+    function showMath() {
+      let out = "";
+      out += "Math.round(4.6): " + Math.round(4.6) + "\n";
+      out += "Math.pow(2,3): " + Math.pow(2,3) + "\n";
+      out += "Math.sqrt(16): " + Math.sqrt(16) + "\n";
+      out += "Math.random(): " + Math.random().toFixed(3) + "\n";
+      out += "Math.max(5,10,15): " + Math.max(5,10,15) + "\n";
+      out += "Math.min(5,10,15): " + Math.min(5,10,15);
+      document.getElementById("mathOut").textContent = out;
+    }
+  </script>
+
+</body>
+</html>
+
